@@ -2,11 +2,10 @@ import { Send } from 'lucide-react';
 import { useState, useRef, useEffect } from 'react';
 import axios from 'axios';
 
-const API_KEY = import.meta.env.VITE_GEMINI_KEY;
-const API_URL = import.meta.env.VITE_GEMINI_URL;
+const API_KEY = "AIzaSyDg8tVd2vG8t6wNsAenJVYnLU9ZYm0MfDc";
+const API_URL = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent";
 
-console.log("KEY:", API_KEY);
-console.log("URL:", API_URL);
+
 
 function App() {
   const [question, setQuestion] = useState("");
@@ -45,7 +44,7 @@ function App() {
   return (
     <div className="flex flex-col h-dvh bg-slate-950 max-w-2xl mx-auto">
 
-      {/* ── Header ── */}
+    {/* /* header part*/ }
       <div className="bg-slate-200 py-4 text-center text-2xl font-bold tracking-widest shrink-0">
         💬 Chat AI
       </div>
@@ -58,14 +57,14 @@ function App() {
             key={i}
             className={`flex items-end gap-2 ${msg.role === "user" ? "justify-end" : "justify-start"}`}
           >
-            {/* AI Avatar */}
+            
             {msg.role === "ai" && (
               <div className="w-8 h-8 rounded-full bg-amber-500 flex items-center justify-center text-base shrink-0">
                 🤖
               </div>
             )}
 
-            {/* Bubble */}
+            
             <div className={`max-w-[75%] px-4 py-2.5 text-sm md:text-base leading-relaxed whitespace-pre-wrap wrap-break-word
               ${msg.role === "user"
                 ? "bg-amber-500 text-white rounded-t-2xl rounded-bl-2xl rounded-br-sm"
@@ -75,7 +74,7 @@ function App() {
               {msg.text}
             </div>
 
-            {/* User Avatar */}
+           
             {msg.role === "user" && (
               <div className="w-8 h-8 rounded-full bg-slate-600 flex items-center justify-center text-base shrink-0">
                 👤
@@ -84,7 +83,7 @@ function App() {
           </div>
         ))}
 
-        {/* Loading dots */}
+        
         {loading && (
           <div className="flex items-end gap-2">
             <div className="w-8 h-8 rounded-full bg-amber-500 flex items-center justify-center shrink-0">
@@ -101,7 +100,7 @@ function App() {
         <div ref={bottomRef} />
       </div>
 
-      {/* ── Input Bar ── */}
+     
       <div className="flex gap-2 p-3 bg-slate-800 border-t border-slate-700 shrink-0">
         <input
           className="flex-1 bg-slate-950 text-white placeholder-slate-500 rounded-full px-5 py-2.5 text-sm md:text-base outline-none focus:ring-2 focus:ring-amber-500 text-center"

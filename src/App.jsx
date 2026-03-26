@@ -2,8 +2,8 @@ import { Send } from 'lucide-react';
 import { useState, useRef, useEffect } from 'react';
 import axios from 'axios';
 
-const API_KEY = "AIzaSyDg8tVd2vG8t6wNsAenJVYnLU9ZYm0MfDc";
-const API_URL = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent";
+const API_KEY = import.meta.env.VITE_GEMINI_KEY
+const API_URL = import.meta.env.VITE_GEMINI_URL;
 
 
 
